@@ -13,7 +13,6 @@ module.exports = async (req, res) => {
   params.set("success_url","https://leather-heights-store.vercel.app/?paid=1");
   params.set("cancel_url","https://leather-heights-store.vercel.app/?cancelled=1");
   params.set("phone_number_collection[enabled]","true");
-  COUNTRIES.forEach((c,i)=>params.set(`shipping_address_collection[allowed_countries][${i}]`,c));
   params.set("custom_fields[0][key]","measurements");
   params.set("custom_fields[0][label][type]","custom");
   params.set("custom_fields[0][label][custom]","Custom measurements (optional)");
@@ -35,8 +34,18 @@ module.exports = async (req, res) => {
   if (!n) { res.status(400).json({error:"No valid items"}); return; }
   params.set("metadata[order_summary]", summary.join(", ").slice(0,480));
   params.set("payment_intent_data[description]", ("Leather Heights order: "+summary.join(", ")).slice(0,480));
-  const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {method:"POST", headers:{Authorization:"Bearer "+key,"Content-Type":"application/x-www-form-urlencoded"}, body: params.toString()});
-  const data = await r.json();
-  if (!r.ok) { res.status(502).json({error:"Stripe error", detail:(data.error&&data.error.message)||""}); return; }
+  let countries = COUNTRIES.slice();
+  let data = null, ok = false;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const p = new URLSearchParams(params.toString());
+    countries.forEach((c,i)=>p.set(`shipping_address_collection[allowed_countries][${i}]`,c));
+    const r = await fetch("https://api.stripe.com/v1/checkout/sessions", {method:"POST", headers:{Authorization:"Bearer "+key,"Content-Type":"application/x-www-form-urlencoded"}, body: p.toString()});
+    data = await r.json();
+    if (r.ok) { ok = true; break; }
+    const m = ((data.error&&data.error.message)||"").match(/allowed_countries\]\[(\d+)\]/);
+    if (!m) break;
+    countries.splice(parseInt(m[1]),1);
+  }
+  if (!ok) { res.status(502).json({error:"Stripe error", detail:(data&&data.error&&data.error.message)||""}); return; }
   res.status(200).json({url: data.url});
 };
