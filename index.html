@@ -29,7 +29,7 @@ nav.main .ni{position:relative;font-weight:700;font-size:13px;letter-spacing:1px
 .searchbar.open{display:flex;gap:10px;max-width:900px;margin:auto}
 .searchbar input{flex:1;padding:12px 14px;border:1px solid #ccc;font-size:15px}
 .searchbar button{background:#111;color:#fff;border:none;padding:0 22px;text-transform:uppercase;letter-spacing:1px;font-size:12px}
-.hero{position:relative;width:100%;height:min(50vw,640px);overflow:hidden;background:#f3ede1}@media(max-width:700px){.hero{height:75vw}}
+.hero{position:relative;width:100%;height:min(50vw,640px);overflow:hidden;background:#f3ede1}@media(max-width:700px){.hero{height:60vw}}
 .hslide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;display:flex;align-items:center}
 .hslide.on{opacity:1;visibility:visible}
 .hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -308,7 +308,7 @@ box.addEventListener("click",e=>{if(box.dataset.sw){e.stopPropagation();e.preven
 if(layers.length<2){box.querySelectorAll(".cnav").forEach(b=>b.style.display="none");dots.style.display="none";}
 card.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>openProduct(code)));});}
 // views
-function show(view){$("#searchbar").classList.remove("open");["homeview","collview","prodview"].forEach(v=>$("#"+v).style.display=v===view?(v==="homeview"?"block":"block"):"none");$("#stickybar").style.display="none";window.scrollTo(0,0);}
+function show(view){$("#searchbar").classList.remove("open");$$(".ni.open").forEach(n=>n.classList.remove("open"));["homeview","collview","prodview"].forEach(v=>$("#"+v).style.display=v===view?(v==="homeview"?"block":"block"):"none");$("#stickybar").style.display="none";window.scrollTo(0,0);}
 let curColl="all";
 function openColl(coll){if(coll==="__size"){document.body.classList.add("size-open");return;}if(coll==="__fb"){window.open("https://www.facebook.com/leatherheightsofficial/","_blank");return;}curColl=coll;const name=coll==="all"?"All Products":(COLLS.find(c=>c[0]===coll)||[])[1]||coll;$("#colltitle").textContent=name;renderColl();show("collview");}
 function renderColl(){let items=Object.keys(PRODUCTS).filter(c=>curColl==="all"||PRODUCTS[c].collection===curColl);const mn=+$("#pmin").value||0,mx=+$("#pmax").value||1e9;items=items.filter(c=>PRODUCTS[c].price>=mn&&PRODUCTS[c].price<=mx);const s=$("#sortsel").value;if(s==="az")items.sort((a,b)=>PRODUCTS[a].title.localeCompare(PRODUCTS[b].title));if(s==="za")items.sort((a,b)=>PRODUCTS[b].title.localeCompare(PRODUCTS[a].title));if(s==="lo")items.sort((a,b)=>PRODUCTS[a].price-PRODUCTS[b].price);if(s==="hi")items.sort((a,b)=>PRODUCTS[b].price-PRODUCTS[a].price);$("#collcount").textContent=items.length+" products";$("#collgrid").innerHTML=items.map(c=>cardHTML(c)).join("");$("#nores").style.display=items.length?"none":"block";initCards($("#collgrid"));}
@@ -338,12 +338,12 @@ $("#sizeguide").onclick=e=>{e.preventDefault();document.body.classList.add("size
 $("#qplus").onclick=()=>{qty++;$("#qval").textContent=qty;};$("#qminus").onclick=()=>{if(qty>1)qty--;$("#qval").textContent=qty;};
 window.addEventListener("scroll",()=>{if($("#prodview").style.display==="block"){$("#stickybar").style.display=window.scrollY>500?"flex":"none";}});
 // cart
-let cart=[];try{cart=JSON.parse(localStorage.getItem("lhcart2")||"[]")}catch(e){}
+let cart=[];try{cart=JSON.parse(localStorage.getItem("lhcart2")||"[]").filter(i=>PRODUCTS[i.code])}catch(e){cart=[]}
 function saveCart(){localStorage.setItem("lhcart2",JSON.stringify(cart));renderCart();}
 function renderCart(){$("#cartcount").textContent=cart.reduce((a,i)=>a+i.qty,0);const box=$("#cartitems");if(!cart.length){box.innerHTML='<p style="color:#777;padding:20px 0">Your cart is empty. Add a product to get started.</p>';}else{box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.code];return `<div class="ci"><img data-ci="${idx}"><div style="flex:1"><h4>${p.title}</h4><div class="meta">${i.code}${i.size?" · Size "+i.size:""}</div><div>${p.price} × ${i.qty}</div><div><button data-dec="${idx}">−</button> <button data-inc="${idx}">+</button> <a href="#" data-rem="${idx}" style="color:#a33;font-size:12px">Remove</a></div></div><b>US$${p.price*i.qty}</b></div>`;}).join("");box.querySelectorAll("img[data-ci]").forEach(im=>{im.src=PRODUCTS[cart[+im.dataset.ci].code].images[0];});box.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;saveCart();});box.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const i=cart[+b.dataset.dec];i.qty--;if(i.qty<1)cart.splice(+b.dataset.dec,1);saveCart();});box.querySelectorAll("[data-rem]").forEach(b=>b.onclick=e=>{e.preventDefault();cart.splice(+b.dataset.rem,1);saveCart();});}
 $("#checkout").disabled=!cart.length;$("#checkout").style.opacity=cart.length?1:.45;$("#subtotal").textContent="US$"+cart.reduce((a,i)=>a+PRODUCTS[i.code].price*i.qty,0);}
-function addToCart(){const ex=cart.find(i=>i.code===curP&&i.size===curSize);if(ex)ex.qty+=qty;else cart.push({code:curP,size:curSize,qty});saveCart();toast("Added to cart ✓");}
-$("#addcart").onclick=addToCart;$("#sbadd").onclick=addToCart;
+function addToCart(){if(!curP||!PRODUCTS[curP])return;const ex=cart.find(i=>i.code===curP&&i.size===curSize);if(ex)ex.qty+=qty;else cart.push({code:curP,size:curSize,qty});saveCart();toast("Added to cart ✓");}
+$("#addcart").onclick=()=>addToCart(curP,selSize,qty);$("#sbadd").onclick=()=>addToCart(curP,selSize,qty);
 $("#buynow").onclick=()=>{if(STRIPE){window.open(STRIPE,"_blank");}else{addToCart();document.body.classList.add("cart-open");toast("USD secure checkout opening shortly");}};
 $("#cartbtn").onclick=()=>document.body.classList.add("cart-open");$("#cartclose").onclick=()=>document.body.classList.remove("cart-open");$("#overlay").onclick=()=>document.body.classList.remove("cart-open","size-open");$("#sizeclose").onclick=()=>document.body.classList.remove("size-open");
 $("#checkout").onclick=()=>{if(!cart.length){toast("Your cart is empty");return;}if(STRIPE)window.open(STRIPE,"_blank");else toast("USD secure checkout opening shortly — order via Facebook meanwhile");};
