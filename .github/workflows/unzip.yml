@@ -1,0 +1,25 @@
+name: Unzip HD images
+on:
+  push:
+    paths: ['zips/**']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract
+        run: |
+          mkdir -p assets/catalog/acc assets/catalog/gal
+          [ -f zips/acc1.zip ] && unzip -o -q zips/acc1.zip -d assets/catalog/acc || true
+          [ -f zips/acc2.zip ] && unzip -o -q zips/acc2.zip -d assets/catalog/acc || true
+          [ -f zips/gal1.zip ] && unzip -o -q zips/gal1.zip -d assets/catalog/gal || true
+          rm -rf zips
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "HD images extracted" || echo "nothing to commit"
+          git push
