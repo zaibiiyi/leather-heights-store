@@ -4,7 +4,7 @@
 <meta name="description" content="Handmade genuine leather jackets, wallets, belts and bags by Leather Heights. Made to order, free delivery.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:clip;overscroll-behavior-x:none;max-width:100vw}body{position:relative;width:100%;touch-action:pan-y}.pimg,.hero,.revrow,.thumbs,.galmain{touch-action:pan-x pan-y}img{max-width:100%}
+html,body{overflow-x:clip;overscroll-behavior-x:none;max-width:100vw}body{position:relative;width:100%;touch-action:pan-y}.pimg,.hero,.thumbs,.galmain{touch-action:pan-x pan-y}img{max-width:100%}
 body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#111;background:#fff}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
@@ -71,25 +71,15 @@ h2.sec{text-align:center;font-size:32px;font-weight:800;margin-bottom:8px}
 .pinfo h3:hover{text-decoration:underline}
 .price{font-size:16px;font-weight:600}
 .salebadge{position:absolute;top:10px;left:10px;background:#b91c1c;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 9px;z-index:3}.price s{color:#999;font-weight:400;margin-left:7px;font-size:13px}.price .off{color:#b91c1c;font-weight:700;font-size:12px;margin-left:6px}.swatch{width:12px;height:12px;border-radius:50%;background:#4a2c17;margin:8px auto 0;border:1px solid #ccc}
-.reviews{background:#faf7f0}
-.revsub{text-align:center;color:#666;margin-bottom:30px}
-.revrow{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scrollbar-width:none;-ms-overflow-style:none}.revrow::-webkit-scrollbar{display:none}
-.revcard{min-width:300px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.06);padding:20px;position:relative}
-.revcard .stars{color:#e9a23b;letter-spacing:2px}
-.revcard p{font-size:14px;margin:10px 0;color:#333}
-.revcard .who{font-weight:700;font-size:14px}
-.revcard .role{color:#888;font-size:12px}
-.verified{position:absolute;top:14px;right:14px;color:#1d9d55;font-size:12px;font-weight:700}
 .values{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .values img{width:100%;height:420px;object-fit:cover}
 .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7a4a21;font-weight:700}
 .values h2{font-size:34px;margin:10px 0 14px}
 .values p{color:#444;line-height:1.7}
-.bigrev{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.bigrev img{width:100%;height:460px;object-fit:cover;object-position:top}
-.bigrev blockquote{font-size:26px;line-height:1.45;font-weight:600;margin:14px 0}
-.rnav{display:flex;gap:10px;margin-top:18px}
-.rnav button{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid #ccc;font-size:20px}
+.craftsec{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.craftsec img{width:100%;height:460px;object-fit:cover;object-position:top}
+.craftsec h2{font-size:34px;margin:10px 0 14px}
+.craftsec p{color:#444;line-height:1.7}
 .trust{display:flex;justify-content:center;gap:60px;flex-wrap:wrap;padding:34px 22px;border-top:1px solid #eee}
 .trust div{text-align:center;font-size:14px}
 .trust .ic{font-size:26px;display:block;margin-bottom:6px}
@@ -169,7 +159,7 @@ body.size-open #sizepanel{transform:none;visibility:visible}
 @media(max-width:900px){
 .grid,.grid5{grid-template-columns:repeat(2,1fr)}
 .tiles{grid-template-columns:1fr}
-.values,.bigrev,.pwrap{grid-template-columns:1fr}
+.values,.craftsec,.pwrap{grid-template-columns:1fr}
 .fgrid{grid-template-columns:1fr 1fr}
 .collwrap{grid-template-columns:1fr}
 .side{display:none}
@@ -240,10 +230,9 @@ nav.main{gap:18px}
 <article class="pcard" data-code="J-0061" data-coll="mens-jackets" data-price="379">
 <div class="pimg" data-open="J-0061"><img alt="Leather Jacket J-0061"><button class="cnav prev">‹</button><button class="cnav next">›</button><div class="dots"></div></div>
 <div class="pinfo"><div class="vendor">Leather Heights</div><h3 data-open="J-0061">Leather Jacket J-0061</h3><div class="price">US$379.00</div><div class="swatch"></div></div></article></div></section>
-<section class="block reviews"><h2 class="sec">What Our Customers Say</h2><p class="revsub">Real stories from satisfied customers who trust our quality and service</p><div class="revrow" id="revrow"></div></section>
 <section class="block"><div class="values"><div><div class="eyebrow">Our Values</div><h2>Where Every Stitch Tells a Story</h2><p>Leather Heights began in a city where genuine craftsmanship and hard work are still valued today. Through years of practice and passion, we transformed leather from a mere material into an art form. Every jacket, wallet, and bag is handcrafted by skilled artisans using fine leather, blending traditional techniques with modern design.</p></div><img src="assets/site/diff-craft.jpg" alt="Craftsmanship"></div></section>
 <section class="block"><div class="values"><img src="assets/site/diff-materials.jpg" alt="Leather detail"><div><h2>Inspired by Your Journey</h2><p>Every path you walk, every milestone you reach, and every story you carry — that is what shapes our craft. Our designs draw inspiration from real life: the confidence of a first job, the elegance of a special evening, the reliability needed for everyday adventures. True style isn't just worn, it's lived.</p></div></div></section>
-<section class="block"><div class="bigrev"><div><div class="eyebrow">Customer Reviews</div><blockquote id="bigquote"></blockquote><div id="bigwho"></div><div class="rnav"><button id="rprev">‹</button><button id="rnext">›</button></div></div><div class="craftslider" id="craftslider"><div class="cslide on"><img src="assets/site/slider-1.jpg" alt="Craftsman hand-stitching a leather jacket"></div><div class="cslide"><img src="assets/site/slider-2.jpg" alt="Cutting genuine leather hide"></div><div class="cslide"><img src="assets/site/slider-3.jpg" alt="Sketching a jacket design"></div><div class="cslide"><img src="assets/site/slider-4.jpg" alt="Finished handmade leather jacket"></div><div class="ccap">Bespoke Made-to-Order<small>Cut, stitched &amp; finished by hand</small></div><button class="carr prev" id="cprev">‹</button><button class="carr next" id="cnext">›</button><div class="cdots" id="cdots"></div></div></div></section>
+<section class="block"><div class="craftsec"><div><div class="eyebrow">Made to Order</div><h2>Cut, Stitched &amp; Finished by Hand</h2><p>Every Leather Heights piece is made to order in 18–20 working days. Jackets are available from XS to 4XL, with custom measurements on request, and delivery is free.</p></div><div class="craftslider" id="craftslider"><div class="cslide on"><img src="assets/site/slider-1.jpg" alt="Craftsman hand-stitching a leather jacket"></div><div class="cslide"><img src="assets/site/slider-2.jpg" alt="Cutting genuine leather hide"></div><div class="cslide"><img src="assets/site/slider-3.jpg" alt="Sketching a jacket design"></div><div class="cslide"><img src="assets/site/slider-4.jpg" alt="Finished handmade leather jacket"></div><div class="ccap">Bespoke Made-to-Order<small>Cut, stitched &amp; finished by hand</small></div><button class="carr prev" id="cprev">‹</button><button class="carr next" id="cnext">›</button><div class="cdots" id="cdots"></div></div></div></section>
 </main>
 
 <section id="collview"><span class="backlink" data-home>← Back to Home</span><h2 id="colltitle"></h2><div class="count" id="collcount"></div>
@@ -266,7 +255,7 @@ nav.main{gap:18px}
 </section>
 <div class="stickybar" id="stickybar"><img id="sbimg"><div><div id="sbname" style="font-weight:700;font-size:14px"></div><div id="sbvar" style="font-size:12px;color:#777"></div></div><button class="btn" id="sbadd" style="padding:10px 18px">Add to Cart</button></div>
 
-<div class="trust"><div><span class="ic">🚚</span>Free shipping</div><div><span class="ic">🏷️</span>New styles</div><div><span class="ic">🎁</span>Gift cards</div><div><span class="ic">⭐</span>5.0 star rating</div></div>
+<div class="trust"><div><span class="ic">🚚</span>Free shipping</div><div><span class="ic">🏷️</span>New styles</div><div><span class="ic">🎁</span>Gift cards</div><div><span class="ic">🔒</span>Secure Stripe checkout</div></div>
 <footer><div class="fgrid">
 <div class="flogo"><img src="assets/leather-heights-logo.jpg" alt="Leather Heights"><p style="margin-top:14px;font-size:13px;line-height:1.6">Handmade genuine leather goods — delivered free.<br><br>Business address: 22 Mortimer Street, Derby DE24 8FW, England, United Kingdom</p></div>
 <div><h4>Our Collection</h4><span class="fl" data-coll="all">New Arrival</span><span class="fl" data-coll="mens-jackets">Men</span><span class="fl" data-coll="womens-jackets">Women</span><span class="fl" data-coll="gift-sets">Gifting</span><span class="fl" data-coll="mens-wallets">Wallets</span><span class="fl" data-coll="belts">Belts</span></div>
@@ -308,12 +297,7 @@ $$(".hnav i").forEach((d,i)=>d.onclick=()=>hgo(i));
 let hauto=setInterval(()=>hgo(hi+1),6000);function hpause(){clearInterval(hauto);hauto=setInterval(()=>hgo(hi+1),6000);}const _hgo=hgo;hgo=function(i){_hgo(i);};
 let htx=0;$("#hero").addEventListener("touchstart",e=>{htx=e.touches[0].clientX;hpause();},{passive:true});
 $("#hero").addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-htx;if(Math.abs(dx)>40)hgo(hi+(dx<0?1:-1));},{passive:true});
-// reviews
-const REVIEWS=[["Sarah Johnson","The jacket fits perfectly and the leather quality is outstanding. It gets compliments everywhere I go."],["Michael Chen","Ordered a wallet and a jacket — both arrived beautifully packed. The stitching is flawless."],["Emily Davis","Genuine leather, true to size, and the custom measurements option made it perfect for me."],["David Martinez","You can feel the craftsmanship. This is the best leather jacket I have owned."],["Lisa Anderson","Fast replies, honest sizing help, and a gorgeous bag. Highly recommended."],["James Wilson","Worth every dollar. The belt and wallet set looks premium and feels built to last."]];
-$("#revrow").innerHTML=REVIEWS.map(r=>`<div class="revcard"><span class="verified">✓ Verified</span><div class="stars">★★★★★</div><p>"${r[1]}"</p><div class="who">${r[0]}</div><div class="role">Verified Buyer</div></div>`).join("");
-let ri=0;function rgo(i){ri=(i+REVIEWS.length)%REVIEWS.length;$("#bigquote").textContent='"'+REVIEWS[ri][1]+'"';$("#bigwho").textContent="— "+REVIEWS[ri][0]+", Verified Buyer";}
-rgo(0);const cslides=$$(".cslide");let ci=0,ctimer;const cdots=$("#cdots");cslides.forEach((_,i)=>{const d=document.createElement("i");if(i===0)d.className="on";d.addEventListener("click",e=>{e.stopPropagation();cgo(i,true);});cdots.appendChild(d);});function cgo(i,manual){ci=(i+cslides.length)%cslides.length;cslides.forEach((sl,j)=>sl.classList.toggle("on",j===ci));[...cdots.children].forEach((d,j)=>d.classList.toggle("on",j===ci));if(manual)cstart();}function cstart(){clearInterval(ctimer);ctimer=setInterval(()=>cgo(ci+1),4000);}$("#cnext").onclick=()=>cgo(ci+1,true);$("#cprev").onclick=()=>cgo(ci-1,true);let csx=0;const csl=$("#craftslider");csl.addEventListener("touchstart",e=>{csx=e.touches[0].clientX;},{passive:true});csl.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-csx;if(Math.abs(dx)>40)cgo(ci+(dx<0?1:-1),true);},{passive:true});cstart();
-$("#rnext").onclick=()=>rgo(ri+1);$("#rprev").onclick=()=>rgo(ri-1);
+const cslides=$$(".cslide");let ci=0,ctimer;const cdots=$("#cdots");cslides.forEach((_,i)=>{const d=document.createElement("i");if(i===0)d.className="on";d.addEventListener("click",e=>{e.stopPropagation();cgo(i,true);});cdots.appendChild(d);});function cgo(i,manual){ci=(i+cslides.length)%cslides.length;cslides.forEach((sl,j)=>sl.classList.toggle("on",j===ci));[...cdots.children].forEach((d,j)=>d.classList.toggle("on",j===ci));if(manual)cstart();}function cstart(){clearInterval(ctimer);ctimer=setInterval(()=>cgo(ci+1),4000);}$("#cnext").onclick=()=>cgo(ci+1,true);$("#cprev").onclick=()=>cgo(ci-1,true);let csx=0;const csl=$("#craftslider");csl.addEventListener("touchstart",e=>{csx=e.touches[0].clientX;},{passive:true});csl.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-csx;if(Math.abs(dx)>40)cgo(ci+(dx<0?1:-1),true);},{passive:true});cstart();
 // cards: manual photo change
 function initCards(scope){(scope||document).querySelectorAll(".pcard").forEach(card=>{const code=card.dataset.code,p=PRODUCTS[code];if(!p)return;const box=card.querySelector(".pimg");const first=box.querySelector("img");first.src=p.images[0];first.classList.add("on");const layers=[first];p.images.slice(1).forEach(u=>{const im=document.createElement("img");im.src=u;im.decoding="async";box.insertBefore(im,box.querySelector(".cnav"));layers.push(im);});const dots=box.querySelector(".dots");dots.innerHTML=layers.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join("");let cur=0;function go(i){layers[cur].classList.remove("on");dots.children[cur].classList.remove("on");cur=(i+layers.length)%layers.length;layers[cur].classList.add("on");dots.children[cur].classList.add("on");}
 box.querySelector(".prev").onclick=e=>{e.stopPropagation();go(cur-1);};box.querySelector(".next").onclick=e=>{e.stopPropagation();go(cur+1);};
